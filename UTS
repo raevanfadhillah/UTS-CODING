@@ -1,0 +1,44 @@
+#include
+using namespace std;
+
+int main() {
+string nama;
+int nilaiUTS, nilaiUAS, kkm;
+double nilaiAkhir;
+string status;
+
+// Input nama siswa
+cout << "Masukkan nama lengkap siswa: ";
+getline(cin, nama);
+
+//KKM
+cout << "Masukan KKM: ";
+cin >> kkm;
+
+// Input nilai
+cout << "Masukkan nilai UTS (0-100): ";
+cin >> nilaiUTS;
+cout << "Masukkan nilai UAS (0-100): ";
+cin >> nilaiUAS;
+
+// Hitung nilai akhir
+nilaiAkhir = (0.4 * nilaiUTS) + (0.6 * nilaiUAS);
+
+// Tentukan status kelulusan
+if (nilaiAkhir >= kkm && nilaiUTS >= 40 && nilaiUAS >= 40) {
+    status = "LULUS";
+} else {
+    status = "GAGAL";
+}
+
+// Tampilkan hasil
+cout << "\n========= Hasil Penilaian =========" << endl;
+cout << "Nama Siswa: " << nama << endl;
+cout << "KKM: " << kkm << endl;
+cout << "Nilai UTS: " << nilaiUTS << endl;
+cout << "Nilai UAS: " << nilaiUAS << endl;
+cout << "Nilai Akhir: " << nilaiAkhir << endl;
+cout << "Status: " << status << endl;
+cout << "===================================" << endl;
+return 0;
+}
